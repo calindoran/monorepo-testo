@@ -1,0 +1,17 @@
+{
+  "name": "api-hooks",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@tanstack/react-query": "^5.84.1",
+    "api-client": "file:../api-client",
+    "api-schemas": "file:../api-schemas"
+  },
+  "peerDependencies": {
+    "react": "^19.0.0"
+  }
+}

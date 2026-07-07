@@ -1,0 +1,24 @@
+{
+  "private": true,
+  "scripts": {
+    "build": "vp run -r build",
+    "dev": "vp run -r --parallel dev",
+    "lint": "vp lint",
+    "fmt": "vp fmt",
+    "check": "vp check",
+    "test": "vp run -r test"
+  },
+  "devEngines": {
+    "packageManager": {
+      "name": "npm",
+      "version": "10.0.0"
+    }
+  },
+  "devDependencies": {
+    "vite-plus": "0.2.2"
+  },
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ]
+}
