@@ -79,13 +79,4 @@ vp run --filter ./apps/api start
 vp run --filter ./apps/web build
 ```
 
-## Optional Mongo Mode
-
-If needed, switch API to Mongo in `apps/api/.env`:
-
-```env
-DB_DRIVER=mongo
-MONGODB_URI=mongodb://127.0.0.1:27017/monorepo-testo
-```
-
 Note: `POST /api/count` is currently implemented for SQLite mode in this test project.

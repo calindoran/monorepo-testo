@@ -3,23 +3,21 @@ import {
   saveCountRequestSchema,
   saveCountResponseSchema,
   type SaveCountResponse,
-} from 'api-schemas';
+} from "api-schemas";
 
 export type ApiClient = {
   saveCount: (value: number) => Promise<SaveCountResponse>;
 };
 
-export const createApiClient = (baseUrl: string): ApiClient => {
-  const normalizedBaseUrl = baseUrl.replace(/\/$/, '');
-
+export const createApiClient = (): ApiClient => {
   return {
     async saveCount(value: number): Promise<SaveCountResponse> {
       const requestPayload = saveCountRequestSchema.parse({ value });
 
-      const response = await fetch(`${normalizedBaseUrl}/api/count`, {
-        method: 'POST',
+      const response = await fetch(`http://localhost:4000/api/count`, {
+        method: "POST",
         headers: {
-          'Content-Type': 'application/json',
+          "Content-Type": "application/json",
         },
         body: JSON.stringify(requestPayload),
       });

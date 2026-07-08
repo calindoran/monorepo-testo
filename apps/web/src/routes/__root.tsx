@@ -1,8 +1,6 @@
-import { Link, Outlet, createRootRoute } from '@tanstack/react-router';
-import { type JSX } from 'react';
-import { apiBaseUrl } from '../lib/api';
+import { Link, Outlet, createRootRoute } from "@tanstack/react-router";
 
-const RootLayout = (): JSX.Element => {
+const RootLayout = () => {
   return (
     <main className="app-shell">
       <header className="topbar">
@@ -11,10 +9,15 @@ const RootLayout = (): JSX.Element => {
           <h1>API Console</h1>
         </div>
         <nav className="nav">
-          <Link to="." className="nav-link" activeProps={{ className: 'nav-link active' }}>
+          <Link to="." className="nav-link" activeProps={{ className: "nav-link active" }}>
             Dashboard
           </Link>
-          <a className="nav-link" href={`${apiBaseUrl}/api/docs/`} target="_blank" rel="noreferrer">
+          <a
+            className="nav-link"
+            href={`http://localhost:4000/api/docs/`}
+            target="_blank"
+            rel="noreferrer"
+          >
             Swagger
           </a>
         </nav>

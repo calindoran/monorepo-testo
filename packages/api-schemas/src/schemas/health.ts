@@ -1,9 +1,9 @@
-import { z } from 'zod';
-import { dbStatusSchema } from './db.js';
+import { z } from "zod";
+import { dbStatusSchema } from "./db.js";
 
 export const healthResponseSchema = z.object({
   ok: z.literal(true),
   service: z.string(),
-  timestamp: z.string().datetime(),
+  timestamp: z.iso.datetime(),
   db: dbStatusSchema,
 });

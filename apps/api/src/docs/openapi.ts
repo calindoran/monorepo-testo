@@ -31,7 +31,7 @@ export const createOpenApiSpec = (port: number) => ({
                     db: {
                       type: 'object',
                       properties: {
-                        driver: { type: 'string', enum: ['sqlite', 'mongo'] },
+                        driver: { type: 'string', enum: ['sqlite'] },
                         state: { type: 'string' },
                       },
                       required: ['driver', 'state'],
