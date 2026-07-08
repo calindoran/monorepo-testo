@@ -1,4 +1,5 @@
-import { Link, Outlet, createRootRoute } from "@tanstack/react-router";
+import type { QueryClient } from '@tanstack/react-query';
+import { Link, Outlet, createRootRouteWithContext } from '@tanstack/react-router';
 
 const RootLayout = () => {
   return (
@@ -9,7 +10,7 @@ const RootLayout = () => {
           <h1>API Console</h1>
         </div>
         <nav className="nav">
-          <Link to="." className="nav-link" activeProps={{ className: "nav-link active" }}>
+          <Link to="." className="nav-link" activeProps={{ className: 'nav-link active' }}>
             Dashboard
           </Link>
           <a
@@ -27,6 +28,15 @@ const RootLayout = () => {
   );
 };
 
-export const Route = createRootRoute({
+export const Route = createRootRouteWithContext<{
+  queryClient: QueryClient;
+}>()({
+  beforeLoad: ({ context }) => {
+    if (!context.queryClient) {
+      throw new Error(
+        'QueryClient is not available in the context. Make sure to provide it in the router configuration.',
+      );
+    }
+  },
   component: RootLayout,
 });

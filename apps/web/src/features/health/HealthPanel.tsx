@@ -1,15 +1,15 @@
-import { useHealthQuery } from "api-hooks";
-import { Activity, Database, RefreshCcw } from "lucide-react";
-import { useMemo } from "react";
-import { Badge } from "../../components/ui/badge";
-import { Button } from "../../components/ui/button";
+import { useHealthQuery } from 'api-hooks';
+import { Activity, Database, RefreshCcw } from 'lucide-react';
+import { useMemo } from 'react';
+import { Badge } from '../../components/ui/badge';
+import { Button } from '../../components/ui/button';
 import {
   Card,
   CardContent,
   CardDescription,
   CardHeader,
   CardTitle,
-} from "../../components/ui/card";
+} from '../../components/ui/card';
 
 export const HealthPanel = () => {
   const healthQuery = useHealthQuery({
@@ -18,10 +18,10 @@ export const HealthPanel = () => {
 
   const dbBadgeVariant = useMemo(() => {
     if (!healthQuery.data) {
-      return "warning" as const;
+      return 'warning' as const;
     }
 
-    return healthQuery.data.db.state === "connected" ? ("success" as const) : ("warning" as const);
+    return healthQuery.data.db.state === 'connected' ? ('success' as const) : ('warning' as const);
   }, [healthQuery.data]);
 
   return (
@@ -36,8 +36,8 @@ export const HealthPanel = () => {
             <Activity size={16} />
             API Status
           </span>
-          <Badge variant={healthQuery.isError ? "warning" : "success"}>
-            {healthQuery.isError ? "Unavailable" : "Online"}
+          <Badge variant={healthQuery.isError ? 'warning' : 'success'}>
+            {healthQuery.isError ? 'Unavailable' : 'Online'}
           </Badge>
         </div>
         <div className="metric-row">
@@ -45,16 +45,16 @@ export const HealthPanel = () => {
             <Database size={16} />
             DB Driver
           </span>
-          <Badge variant={dbBadgeVariant}>{healthQuery.data?.db.driver ?? "..."}</Badge>
+          <Badge variant={dbBadgeVariant}>{'...'}</Badge>
         </div>
         <div className="metric-row">
           <span className="metric-label">DB State</span>
-          <span className="metric-value">{healthQuery.data?.db.state ?? "loading"}</span>
+          <span className="metric-value">{healthQuery.data?.db.state ?? 'loading'}</span>
         </div>
         {healthQuery.isError ? (
           <p className="error-text">{healthQuery.error.message}</p>
         ) : (
-          <p className="hint-text">Last ping: {healthQuery.data?.timestamp ?? "..."}</p>
+          <p className="hint-text">Last ping: {healthQuery.data?.timestamp ?? '...'}</p>
         )}
         <Button variant="secondary" onClick={() => void healthQuery.refetch()}>
           <RefreshCcw size={16} />

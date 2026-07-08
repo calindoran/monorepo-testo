@@ -1,8 +1,8 @@
-import { dbStatusSchema, type DbStatus } from "api-schemas";
-import { mkdirSync } from "node:fs";
-import { dirname } from "node:path";
-import { DatabaseSync } from "node:sqlite";
-import { env } from "../config/env.js";
+import { dbStatusSchema, type DbStatus } from 'api-schemas';
+import { mkdirSync } from 'node:fs';
+import { dirname } from 'node:path';
+import { DatabaseSync } from 'node:sqlite';
+import { env } from '../config/env.js';
 
 let sqliteDb: DatabaseSync | null = null;
 
@@ -14,7 +14,7 @@ export type ApiDatabase = {
 const initializeSqlite = (): void => {
   mkdirSync(dirname(env.sqlitePath), { recursive: true });
   sqliteDb = new DatabaseSync(env.sqlitePath);
-  sqliteDb.exec("PRAGMA journal_mode = WAL;");
+  sqliteDb.exec('PRAGMA journal_mode = WAL;');
   sqliteDb.exec(`
     CREATE TABLE IF NOT EXISTS health_checks (
       id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -32,7 +32,7 @@ const initializeSqlite = (): void => {
 
 const getDbStatus = (): DbStatus => {
   return dbStatusSchema.parse({
-    state: sqliteDb ? "connected" : "disconnected",
+    state: sqliteDb ? 'connected' : 'disconnected',
   });
 };
 

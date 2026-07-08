@@ -1,17 +1,17 @@
-import { useSaveCountMutation } from "api-hooks";
-import { useState } from "react";
-import { Button } from "../../components/ui/button";
+import { useSaveCountMutation } from 'api-hooks';
+import { useState } from 'react';
+import { Button } from '../../components/ui/button';
 import {
   Card,
   CardContent,
   CardDescription,
   CardHeader,
   CardTitle,
-} from "../../components/ui/card";
-import { Input } from "../../components/ui/input";
+} from '../../components/ui/card';
+import { Input } from '../../components/ui/input';
 
 export const CountPanel = () => {
-  const [countInput, setCountInput] = useState("1");
+  const [countInput, setCountInput] = useState('1');
   const [lastSavedId, setLastSavedId] = useState<number | null>(null);
 
   const saveCountMutation = useSaveCountMutation({
@@ -51,7 +51,7 @@ export const CountPanel = () => {
           onChange={(event) => setCountInput(event.target.value)}
         />
         <Button onClick={() => void onSave()} disabled={saveCountMutation.isPending}>
-          {saveCountMutation.isPending ? "Saving..." : "Save count"}
+          {saveCountMutation.isPending ? 'Saving...' : 'Save count'}
         </Button>
 
         {saveCountMutation.isError ? (

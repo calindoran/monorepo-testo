@@ -1,6 +1,6 @@
-import { useQuery, type UseQueryResult } from "@tanstack/react-query";
-import { healthResponseSchema, type HealthResponse } from "api-schemas";
-import type { UseHealthQueryOptions } from "../types/health.js";
+import { useQuery, type UseQueryResult } from '@tanstack/react-query';
+import { healthResponseSchema, type HealthResponse } from 'api-schemas';
+import type { UseHealthQueryOptions } from '../types/health.js';
 
 const fetchHealth = async (): Promise<HealthResponse> => {
   const response = await fetch(`http://localhost:4000/api/health`);
@@ -17,7 +17,7 @@ export const useHealthQuery = (
   options?: UseHealthQueryOptions,
 ): UseQueryResult<HealthResponse, Error> => {
   return useQuery({
-    queryKey: ["health"],
+    queryKey: ['health'],
     queryFn: () => fetchHealth(),
     refetchInterval: options?.refetchInterval ?? 10000,
     enabled: options?.enabled,

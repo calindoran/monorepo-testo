@@ -1,9 +1,22 @@
-import { createRoute } from '@tanstack/react-router';
+import { createFileRoute } from '@tanstack/react-router';
+import React from 'react';
+import { Spinner } from '../components/Spinner';
 import { DashboardPage } from '../features/dashboard/DashboardPage';
-import { Route as RootRoute } from './__root';
 
-export const Route = createRoute({
-  getParentRoute: () => RootRoute,
-  path: '/',
-  component: DashboardPage,
+export const Route = createFileRoute('/')({
+  component: App,
 });
+
+function App() {
+  return (
+    <React.Suspense
+      fallback={
+        <div className="pointer-events-none fixed top-20 left-2">
+          <Spinner show={true} />
+        </div>
+      }
+    >
+      <DashboardPage />
+    </React.Suspense>
+  );
+}

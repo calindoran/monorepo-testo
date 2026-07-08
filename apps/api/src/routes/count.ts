@@ -3,19 +3,19 @@ import {
   saveCountRequestSchema,
   saveCountResponseSchema,
   type SaveCountResponse,
-} from "api-schemas";
-import { Router } from "express";
-import type { ApiDatabase } from "../db/index.js";
+} from 'api-schemas';
+import { Router } from 'express';
+import type { ApiDatabase } from '../db/index.js';
 
 export const createCountRouter = (database: ApiDatabase): Router => {
   const router = Router();
 
-  router.post("/count", (req, res) => {
+  router.post('/count', (req, res) => {
     const requestParsed = saveCountRequestSchema.safeParse(req.body);
 
     if (!requestParsed.success) {
       const payload = errorResponseSchema.parse({
-        error: "Invalid count value. Expected an integer in request body as { value }.",
+        error: 'Invalid count value. Expected an integer in request body as { value }.',
       });
 
       res.status(400).json(payload);
@@ -25,7 +25,7 @@ export const createCountRouter = (database: ApiDatabase): Router => {
     const sqliteDb = database.getSqliteDb();
 
     if (!sqliteDb) {
-      const payload = errorResponseSchema.parse({ error: "SQLite is not initialized." });
+      const payload = errorResponseSchema.parse({ error: 'SQLite is not initialized.' });
       res.status(500).json(payload);
       return;
     }
@@ -34,7 +34,7 @@ export const createCountRouter = (database: ApiDatabase): Router => {
     const createdAt = new Date().toISOString();
     const result = sqliteDb
       .prepare(
-        "INSERT INTO counts (value, created_at) VALUES (?, ?) RETURNING id, value, created_at",
+        'INSERT INTO counts (value, created_at) VALUES (?, ?) RETURNING id, value, created_at',
       )
       .get(value, createdAt) as { id: number; value: number; created_at: string };
 
